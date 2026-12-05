@@ -85,7 +85,7 @@
 				card.className = 'cgt-ms-list-card';
 				card.innerHTML =
 					`<div class="cgt-ms-list-card__title">${S.escapeHtml(tpl.title)}</div>` +
-					`<div class="cgt-ms-list-card__meta">${tpl.is_system_template ? '<span class="cgt-ms-badge-sm cgt-ms-badge-sm--red">UL CGT</span>' : '<span class="cgt-ms-badge-sm">Perso</span>'}${(tpl.blocks || []).length} blocs</div>` +
+					`<div class="cgt-ms-list-card__meta">${tpl.is_system_template ? '' : '<span class="cgt-ms-badge-sm">Perso</span>'}${(tpl.blocks || []).length} blocs</div>` +
 					`<div class="cgt-ms-list-card__btns">` +
 					`<button type="button" class="cgt-ms-btn cgt-ms-btn--primary cgt-ms-btn--sm js-load">Charger</button>` +
 					`<button type="button" class="cgt-ms-btn cgt-ms-btn--outline cgt-ms-btn--sm js-append">+ Insérer à la suite</button>` +

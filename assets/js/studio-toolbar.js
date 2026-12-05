@@ -324,6 +324,77 @@
 		});
 	}
 
+	function addIconPicker(bar, currentSrc, onPickUrl, onPickMedia) {
+		const wrap = document.createElement('div');
+		wrap.className = 'cgt-ms-color-wrap';
+
+		const btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'cgt-ms-tb-btn';
+		btn.title = 'Changer l\'icône du bandeau';
+		btn.innerHTML = '🖼️ Icône ▾';
+		btn.addEventListener('mousedown', (e) => e.preventDefault());
+
+		const pop = document.createElement('div');
+		pop.className = 'cgt-ms-icon-pop';
+		pop.hidden = true;
+
+		const title = document.createElement('div');
+		title.className = 'cgt-ms-icon-pop-title';
+		title.textContent = 'Icônes rapides';
+		pop.appendChild(title);
+
+		const grid = document.createElement('div');
+		grid.className = 'cgt-ms-icon-pop-grid';
+		(S.cfg.agendaIcons || []).forEach((ic) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'cgt-ms-icon-pop-btn' + (currentSrc === ic.url ? ' is-active' : '');
+			b.title = ic.label;
+			b.innerHTML = `<img src="${S.escapeHtml(ic.url)}" alt="${S.escapeHtml(ic.label)}">`;
+			b.addEventListener('mousedown', (e) => e.preventDefault());
+			b.addEventListener('click', () => {
+				onPickUrl(ic.url, ic.label);
+				pop.hidden = true;
+			});
+			grid.appendChild(b);
+		});
+		pop.appendChild(grid);
+
+		const browseBtn = document.createElement('button');
+		browseBtn.type = 'button';
+		browseBtn.className = 'cgt-ms-btn cgt-ms-btn--outline cgt-ms-btn--sm';
+		browseBtn.style.width = '100%';
+		browseBtn.textContent = '📁 Parcourir la médiathèque…';
+		browseBtn.addEventListener('click', () => {
+			pop.hidden = true;
+			onPickMedia();
+		});
+		pop.appendChild(browseBtn);
+
+		btn.addEventListener('click', (e) => {
+			e.stopPropagation();
+			document.querySelectorAll('.cgt-ms-palette-pop, .cgt-ms-icon-pop').forEach((p) => { if (p !== pop) p.hidden = true; });
+			pop.hidden = !pop.hidden;
+		});
+
+		wrap.appendChild(btn);
+		wrap.appendChild(pop);
+		bar.appendChild(wrap);
+	}
+
+	function triggerBannerIconReplace(blk) {
+		S.replaceImageCallback = (item) => {
+			blk.data.iconSrc = item.file_url || item.url;
+			if (item.alt_text || item.title) blk.data.iconAlt = item.alt_text || item.title;
+			S.emit('blocks:render');
+			S.emit('selection:change', blk.id);
+			S.markDirty(true);
+		};
+		S.emit('drawer:open', 'media');
+		S.toast('Cliquez sur une image dans le tiroir pour changer l\'icône du bandeau');
+	}
+
 	function buildContainerToolbar(bar, blk) {
 		const d = blk.data || {};
 		if (blk.type === 'red_banner') {
@@ -341,6 +412,37 @@
 				S.emit('selection:change', blk.id);
 				S.markDirty(true);
 			});
+			if (d.layout === '2col') {
+				addIconPicker(
+					bar,
+					d.iconSrc || '',
+					(url, label) => {
+						blk.data.iconSrc = url;
+						blk.data.iconAlt = label || 'Icône';
+						S.emit('blocks:render');
+						S.emit('selection:change', blk.id);
+						S.markDirty(true);
+					},
+					() => triggerBannerIconReplace(blk)
+				);
+
+				const iwSel = document.createElement('select');
+				iwSel.className = 'cgt-ms-tb-select';
+				iwSel.title = 'Taille de l\'icône';
+				[44, 54, 68, 80].forEach((sz) => {
+					const o = document.createElement('option');
+					o.value = String(sz);
+					o.textContent = 'Icône ' + sz + 'px';
+					if (Number(d.iconWidth || 54) === sz) o.selected = true;
+					iwSel.appendChild(o);
+				});
+				iwSel.addEventListener('change', () => {
+					blk.data.iconWidth = parseInt(iwSel.value, 10);
+					S.emit('blocks:render');
+					S.markDirty(true);
+				});
+				bar.appendChild(iwSel);
+			}
 		} else if (blk.type === 'callout_box' || blk.type === 'media_card') {
 			addColorPicker(bar, 'Fond', d.bgColor || '#ffffff', (hex) => {
 				blk.data.bgColor = hex;
@@ -662,6 +764,19 @@
 			} });
 		} else {
 			items.push({ divider: true });
+			if (blk.type === 'red_banner' && blk.data && blk.data.layout === '2col') {
+				items.push({ label: '🖼️ Changer l\'icône', kbd: '', fn: () => triggerBannerIconReplace(blk) });
+			} else if (blk.type === 'media_card') {
+				items.push({ label: '🖼️ Changer l\'image / icône', kbd: '', fn: () => {
+					S.replaceImageCallback = (item) => {
+						blk.data.imageSrc = item.file_url || item.url;
+						S.emit('blocks:render');
+						S.markDirty(true);
+					};
+					S.emit('drawer:open', 'media');
+					S.toast('Cliquez sur une image dans le tiroir pour mettre à jour la carte');
+				} });
+			}
 			items.push({ label: '🔗 Lien', kbd: 'Ctrl+K', fn: () => openLinkModal() });
 		}
 
@@ -712,7 +827,7 @@
 	function closeOverlays() {
 		const ctx = document.getElementById('cgt-ms-context-menu');
 		if (ctx) ctx.hidden = true;
-		document.querySelectorAll('.cgt-ms-palette-pop').forEach((p) => { p.hidden = true; });
+		document.querySelectorAll('.cgt-ms-palette-pop, .cgt-ms-icon-pop').forEach((p) => { p.hidden = true; });
 	}
 
 	document.addEventListener('click', (e) => {
@@ -721,7 +836,7 @@
 			if (ctx) ctx.hidden = true;
 		}
 		if (!e.target.closest('.cgt-ms-color-wrap')) {
-			document.querySelectorAll('.cgt-ms-palette-pop').forEach((p) => { p.hidden = true; });
+			document.querySelectorAll('.cgt-ms-palette-pop, .cgt-ms-icon-pop').forEach((p) => { p.hidden = true; });
 		}
 	});
 

@@ -18,10 +18,7 @@ $msg = isset( $_GET['cgt_mail_msg'] ) ? sanitize_key( (string) $_GET['cgt_mail_m
 <div class="wrap cgt-mail-dash">
 	<div class="cgt-mail-dash__header">
 		<div>
-			<h1 class="cgt-mail-dash__title">
-				<span class="cgt-mail-dash__badge">UL CGT</span>
-				Studio Mail — Union Locale Foix Haute-Ariège
-			</h1>
+			<h1 class="cgt-mail-dash__title">Studio Mail</h1>
 			<p class="cgt-mail-dash__subtitle">
 				Créez, modifiez et copiez vos e-mails HTML prêts pour le mode <code>&lt;&gt; Code source</code> de Roundcube.
 			</p>
@@ -37,6 +34,7 @@ $msg = isset( $_GET['cgt_mail_msg'] ) ? sanitize_key( (string) $_GET['cgt_mail_m
 			<?php endif; ?>
 		</div>
 	</div>
+	<hr class="wp-header-end">
 
 	<?php if ( 'duplicated' === $msg ) : ?>
 		<div class="notice notice-success is-dismissible"><p>Document dupliqué avec succès.</p></div>
@@ -113,10 +111,10 @@ $msg = isset( $_GET['cgt_mail_msg'] ) ? sanitize_key( (string) $_GET['cgt_mail_m
 				<article class="cgt-mail-card cgt-mail-card--template">
 					<div class="cgt-mail-card__body">
 						<div class="cgt-mail-card__meta">
-							<?php if ( $is_system ) : ?>
-								<span class="cgt-mail-pill cgt-mail-pill--system">Modèle UL CGT</span>
-							<?php else : ?>
+							<?php if ( ! $is_system ) : ?>
 								<span class="cgt-mail-pill cgt-mail-pill--custom">Modèle perso</span>
+							<?php else : ?>
+								<span class="cgt-mail-card__date">Modèle de départ</span>
 							<?php endif; ?>
 							<span class="cgt-mail-card__date"><?php echo count( $tpl['blocks'] ); ?> blocs</span>
 						</div>

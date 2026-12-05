@@ -3,7 +3,7 @@
 Studio visuel de création d'e-mails HTML (**« Canva-like » 100 % déverrouillé**), médiathèque mail dédiée et ponts en lecture seule (*Calendrier*, *Actualités*, *Sondages*) conçu pour l'**Union Locale CGT Foix Haute-Ariège** (`https://cgt-fha.fr/`).
 
 - **Dépôt GitHub officiel :** `https://github.com/Union-Locale-CGT-Foix-Haute-Ariege/cgt-wp-mail`
-- **Version courante :** `1.0.0` (`CGT_MAIL_VERSION`)
+- **Version courante :** `1.0.1` (`CGT_MAIL_VERSION`)
 - **Prérequis :** WordPress ≥ `6.4`, PHP ≥ `8.3` (`declare(strict_types=1)`), MySQL / MariaDB InnoDB.
 - **Périmètre :** **100 % Back-Office**. L'extension n'envoie aucun e-mail, aucune notification Push, et n'expose aucune page publique.
 
@@ -70,7 +70,14 @@ L'extension embarque `CGT_Mail_GitHub_Updater` connecté à la branche `main` de
 
 ---
 
-## 5. Documentation technique (`docs/`)
+## 5. Historique des versions & Documentation technique (`docs/`)
+
+### Nouveautés v1.0.1
+- **Plein Écran Studio sans barre WordPress :** masquage propre de `#wpadminbar` et du menu latéral WordPress sur l'écran Studio (`cgt-mail-studio-screen`, `z-index: 100000`) pour un accès fluide à toute la barre supérieure.
+- **Changement d'icône dans « Bandeau + Icône » :** ajout d'un sélecteur rapide **`🖼️ Icône ▾`** (icônes locales + accès médiathèque + taille `44–80px`) dans la barre flottante, dans le menu clic droit, et au clic direct sur l'icône sur le canevas.
+- **Accueil & tiroir Modèles épurés :** suppression des badges `UL CGT` répétitifs et ajout de `<hr class="wp-header-end">` pour un placement propre des notices WordPress.
+
+### Documentation technique (`docs/`)
 
 - [Architecture, Classes PHP, Modules JS, SQL & Pipeline Médias](docs/ARCHITECTURE.md)
 - [Schéma JSON des 12 blocs & Spécification du Compilateur Roundcube](docs/BLOCK_SCHEMA_AND_COMPILER.md)

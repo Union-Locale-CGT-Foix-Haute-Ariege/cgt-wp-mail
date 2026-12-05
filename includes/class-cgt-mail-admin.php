@@ -23,6 +23,7 @@ class CGT_Mail_Admin {
 	public static function init(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menus' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
+		add_filter( 'admin_body_class', array( __CLASS__, 'add_studio_body_class' ) );
 
 		add_action( 'admin_post_cgt_mail_create_from_template', array( __CLASS__, 'handle_create_from_template' ) );
 		add_action( 'admin_post_cgt_mail_duplicate_doc', array( __CLASS__, 'handle_duplicate_doc' ) );
@@ -73,6 +74,17 @@ class CGT_Mail_Admin {
 			'cgt-mail-settings',
 			array( __CLASS__, 'render_settings_page' )
 		);
+	}
+
+	/**
+	 * Ajoute une classe CSS explicite sur <body> pour isoler le Studio Plein Écran de la barre WordPress.
+	 */
+	public static function add_studio_body_class( string $classes ): string {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( null !== $screen && '' !== self::$hook_studio && $screen->id === self::$hook_studio ) {
+			$classes .= ' cgt-mail-studio-screen';
+		}
+		return $classes;
 	}
 
 	/**

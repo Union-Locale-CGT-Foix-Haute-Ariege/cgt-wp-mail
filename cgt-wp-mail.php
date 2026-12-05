@@ -3,7 +3,7 @@
  * Plugin Name:       CGT Foix Haute-Ariège — Studio Mail
  * Plugin URI:        https://github.com/Union-Locale-CGT-Foix-Haute-Ariege/cgt-wp-mail
  * Description:       Studio visuel de création d'e-mails HTML (« Canva-like » déverrouillé), médiathèque mail dédiée et ponts lecture seule (Calendrier, Actualités, Sondages) pour l'Union Locale CGT Foix Haute-Ariège. Génère un code HTML <table> 100 % inline CSS prêt pour Roundcube.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      8.3
  * Author:            Union Locale CGT Foix Haute-Ariège
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CGT_MAIL_VERSION', '1.0.0' );
+define( 'CGT_MAIL_VERSION', '1.0.1' );
 define( 'CGT_MAIL_DB_VERSION', '1.0.0' );
 define( 'CGT_MAIL_FILE', __FILE__ );
 define( 'CGT_MAIL_PATH', plugin_dir_path( __FILE__ ) );

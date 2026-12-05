@@ -138,11 +138,26 @@
 
 				if (d.layout === '2col' && d.iconSrc) {
 					const img = document.createElement('img');
+					img.className = 'cgt-ms-clickable-icon';
 					img.src = d.iconSrc;
 					img.alt = d.iconAlt || '';
+					img.title = 'Cliquer pour changer l\'icône';
 					img.style.width = (d.iconWidth || 56) + 'px';
 					img.style.height = 'auto';
 					img.style.flex = '0 0 auto';
+					img.addEventListener('click', (e) => {
+						e.stopPropagation();
+						S.selectBlock(block.id);
+						S.replaceImageCallback = (item) => {
+							block.data.iconSrc = item.file_url || item.url;
+							if (item.alt_text || item.title) block.data.iconAlt = item.alt_text || item.title;
+							S.emit('blocks:render');
+							S.emit('selection:change', block.id);
+							S.markDirty(true);
+						};
+						S.emit('drawer:open', 'media');
+						S.toast('Cliquez sur une image dans le tiroir pour remplacer l\'icône');
+					});
 					box.appendChild(img);
 				}
 
@@ -249,12 +264,27 @@
 
 				if (d.imageSrc) {
 					const img = document.createElement('img');
+					img.className = 'cgt-ms-clickable-icon';
 					img.src = d.imageSrc;
 					img.alt = d.imageAlt || '';
+					img.title = 'Cliquer pour changer l\'image / icône';
 					img.style.width = (d.imageWidth || 45) + 'px';
 					img.style.height = 'auto';
 					img.style.flex = '0 0 auto';
 					img.style.borderRadius = (d.imageRadius || 4) + 'px';
+					img.addEventListener('click', (e) => {
+						e.stopPropagation();
+						S.selectBlock(block.id);
+						S.replaceImageCallback = (item) => {
+							block.data.imageSrc = item.file_url || item.url;
+							if (item.alt_text || item.title) block.data.imageAlt = item.alt_text || item.title;
+							S.emit('blocks:render');
+							S.emit('selection:change', block.id);
+							S.markDirty(true);
+						};
+						S.emit('drawer:open', 'media');
+						S.toast('Cliquez sur une image dans le tiroir pour remplacer celle de la carte');
+					});
 					card.appendChild(img);
 				}
 

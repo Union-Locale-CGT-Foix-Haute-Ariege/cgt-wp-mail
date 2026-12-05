@@ -25,16 +25,14 @@ $upgrade_url = wp_nonce_url(
 <div class="wrap cgt-mail-dash">
 	<div class="cgt-mail-dash__header">
 		<div>
-			<h1 class="cgt-mail-dash__title">
-				<span class="cgt-mail-dash__badge">UL CGT</span>
-				Réglages &amp; Mises à jour — Studio Mail
-			</h1>
+			<h1 class="cgt-mail-dash__title">Réglages &amp; Mises à jour — Studio Mail</h1>
 			<p class="cgt-mail-dash__subtitle">Configurez votre signature par défaut, le pied de page officiel de l'UL et les mises à jour GitHub en 1 clic.</p>
 		</div>
 		<div class="cgt-mail-dash__actions">
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=cgt-mail' ) ); ?>" class="cgt-mail-btn cgt-mail-btn--ghost">← Tableau de bord</a>
 		</div>
 	</div>
+	<hr class="wp-header-end">
 
 	<?php if ( ! empty( $_GET['cgt_mail_saved'] ) ) : ?>
 		<div class="notice notice-success is-dismissible"><p>Réglages enregistrés avec succès.</p></div>
