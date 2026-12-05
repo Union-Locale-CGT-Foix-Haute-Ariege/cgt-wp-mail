@@ -1,0 +1,18 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build / Packaging
+dist/
+*.zip
+node_modules/
+vendor/
+
+# Logs
+*.log
+error_log
