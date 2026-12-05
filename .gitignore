@@ -11,7 +11,7 @@ Desktop.ini
 dist/
 *.zip
 node_modules/
-vendor/
+/vendor/
 
 # Logs
 *.log
